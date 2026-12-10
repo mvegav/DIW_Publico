@@ -50,7 +50,14 @@
         autoridades temen que la cifra final de víctimas sea mucho más alta
       </p>
       <!-- video-->
-     
+      <video controls poster="assets/img/Terremoto.jpg" id="video" class="video" preload="metadata"
+        aria-label="El terremoto" aria-details="#transcripcion">
+        <source src="assets/videos/terremoto.mp4" type="video/mp4">
+        <source src="assets/videos/terremoto.ogv" type="video/ogv">
+        <source src="assets/videos/terremoto.webm" type="video/webm">
+        <em>Para reproducir este videoclip, su navegador debe soportar HTML5. Puede descargarlo del siguiente 
+          <a href="assets/videos/terremoto.mp4">enlace</a> para poder visualizarlo.</em>
+      </video>
       <section class="capitulos">
         <button type="button" id="boton-capitulos" aria-expanded="false" aria-controls="lista-capitulos">
           Contenido del vídeo
@@ -93,11 +100,14 @@
         <figure><img src="./assets/img/Testimonio.jpg" alt=""></figure>
         <h3>Testimonio de Ramón Pérez desde Turquía</h3>
         <h4>00:00 / 02:52</h4>
-        
+        <audio controls>
+          <source src="assets/audio/testimonioTerremoto.mp3" type="audio/mp3">
+          <source src="assets/audio/testimonioTerremoto.ogg" type="audio/ogg">
+          <embed src="assets/audio/testimonioTerremoto.mp3" type="audio/mp3" width="250" height="50" controller="yes"
+            autoplay="no" showcontrols="yes" autostart="no">
+        </audio>
       </section>
     </article>
-
-
   </main>
   <footer class="columna">
     <address>

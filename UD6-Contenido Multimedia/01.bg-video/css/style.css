@@ -136,6 +136,12 @@ header {
   color: #000;
 }
 
+.back-video {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
 
 /*=============================================
 =            Media queries            =
@@ -153,9 +159,19 @@ header {
 
 /* en el caso de tener una relación de pantalla mínima de 16/9 (pantalla panorámica)
 tomamos como ancho el ancho de la pantalla*/
-
-
+@media (min-aspect-ratio: 16/9) {
+  .back-video {
+    width: 100%;
+    height: auto;
+  }
+}
 
 
 /* para pantallas con una relación de pantalla de hasta 16/9 (en vertical)
 tomamos como ancho automático y como alto el 100% del section que es la pantalla*/
+@media (max-aspect-ratio: 16/9) {
+  .back-video {
+    width: auto;
+    height: 100%;
+  }
+}

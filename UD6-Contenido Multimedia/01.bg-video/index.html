@@ -5,7 +5,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Background Video</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
@@ -33,7 +33,12 @@
     dejando la web en un segundo plano. Si establecemos el atributo playsinline, 
     obligaremos a que el video se reproduzca en el lugar donde se encuentra.
   -->
-   
+    <video autoplay loop muted playsinline class="back-video">
+      <source src="assets/video/video.mp4" type="video/mp4">
+      <source src="assets/video/video.ogv" type="video/ogv">
+      <source src="assets/video/video.webm" type="video/webm">
+      <em>Su navegador no soporta video HTML5. Aquí tiene un <a href="assets/video/video.mp4"> enlace al video</a> en su lugar.</em>
+    </video>
     <section class="content">
       <h2>Asturias</h2>
       <a href="">Explora</a>
