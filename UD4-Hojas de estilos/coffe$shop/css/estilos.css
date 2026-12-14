@@ -1,0 +1,11 @@
+/* CSS inicial: punto de partida para la práctica.
+   La alumna irá completando los estilos durante la sesión. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
