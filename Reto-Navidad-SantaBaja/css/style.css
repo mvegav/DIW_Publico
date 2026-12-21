@@ -1,0 +1,731 @@
+ @import "animation.css";
+ 
+ :root {
+   --duracion: 4.6s;
+   /* velocidad del ciclo de Papá Noel y del humo */
+ }
+
+ * {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+ }
+
+ body {
+   background: #000;
+   overflow: hidden;
+   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+ }
+
+ /* ===== PANTALLA DE CARGA ===== */
+ .loader {
+   position: fixed;
+   inset: 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   background: radial-gradient(1200px 700px at 50% 30%, #101018 0%, #000 65%);
+ }
+
+ .escena {
+   position: relative;
+   width: 340px;
+   height: 400px;
+   overflow: hidden;
+   opacity: 0;
+ }
+
+ /* ===== CIELO ===== */
+ .estrellas span {
+   position: absolute;
+   width: 3px;
+   height: 3px;
+   background: #fff;
+   border-radius: 50%;
+ }
+
+ .estrellas span:nth-child(1) {
+   left: 12%;
+   top: 16%;
+ }
+
+ .estrellas span:nth-child(2) {
+   left: 26%;
+   top: 9%;
+ }
+
+ .estrellas span:nth-child(3) {
+   left: 44%;
+   top: 6%;
+   width: 2px;
+   height: 2px;
+ }
+
+ .estrellas span:nth-child(4) {
+   left: 60%;
+   top: 12%;
+ }
+
+ .estrellas span:nth-child(5) {
+   left: 88%;
+   top: 27%
+ }
+
+ .estrellas span:nth-child(6) {
+   left: 8%;
+   top: 40%;
+ }
+
+ .estrellas span:nth-child(7) {
+   left: 20%;
+   top: 30%;
+ }
+
+ .estrellas span:nth-child(8) {
+   left: 34%;
+   top: 22%;
+   width: 2px;
+   height: 2px;
+ }
+
+ .luna {
+   position: absolute;
+   top: 26px;
+   right: 34px;
+   width: 54px;
+   height: 54px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 35%, #fffbe8, #f2ead0 60%, #e8dfc0);
+   box-shadow: 0 0 44px 12px rgba(244, 238, 214, .22);
+ }
+
+ /* ===== NIEVE ===== */
+ .nieve {
+   position: absolute;
+   inset: 0;
+   overflow: hidden;
+   z-index: 9;
+   pointer-events: none;
+ }
+
+ .nieve span {
+   position: absolute;
+   top: -14px;
+   width: 4px;
+   height: 4px;
+   background: #fff;
+   border-radius: 50%;
+   opacity: 0;
+ }
+
+ .nieve span:nth-child(1) {
+   left: 3%;
+   --o: .9;
+ }
+
+ .nieve span:nth-child(2) {
+   left: 9%;
+   --o: .7;
+   width: 5px;
+   height: 5px;
+ }
+
+ .nieve span:nth-child(3) {
+   left: 15%;
+   --o: .6;
+   width: 3px;
+   height: 3px;
+ }
+
+ .nieve span:nth-child(4) {
+   left: 22%;
+   --o: .8;
+   width: 5px;
+   height: 5px;
+ }
+
+ .nieve span:nth-child(5) {
+   left: 28%;
+   --o: .9;
+
+ }
+
+ .nieve span:nth-child(6) {
+   left: 34%;
+   --o: .5;
+   width: 6px;
+   height: 6px;
+   animation-duration: 10s;
+   animation-delay: -5s
+ }
+
+ .nieve span:nth-child(7) {
+   left: 41%;
+   --o: .8;
+   animation-duration: 9.5s;
+   animation-delay: -8s
+ }
+
+ .nieve span:nth-child(8) {
+   left: 47%;
+   --o: .7;
+   width: 5px;
+   height: 5px;
+   animation-duration: 12.5s;
+   animation-delay: -4s
+ }
+
+ .nieve span:nth-child(9) {
+   left: 54%;
+   --o: .6;
+   width: 3px;
+   height: 3px;
+   animation-duration: 8s;
+   animation-delay: -1.5s
+ }
+
+ .nieve span:nth-child(10) {
+   left: 60%;
+   --o: .8;
+   width: 5px;
+   height: 5px;
+   animation-duration: 10.5s;
+   animation-delay: -6.5s
+ }
+
+ .nieve span:nth-child(11) {
+   left: 67%;
+   --o: .9;
+   animation-duration: 7s;
+   animation-delay: -3.5s
+ }
+
+ .nieve span:nth-child(12) {
+   left: 73%;
+   --o: .55;
+   width: 6px;
+   height: 6px;
+   animation-duration: 11.5s;
+   animation-delay: -9s
+ }
+
+ .nieve span:nth-child(13) {
+   left: 80%;
+   --o: .8;
+   animation-duration: 9s;
+   animation-delay: -2.5s
+ }
+
+ .nieve span:nth-child(14) {
+   left: 86%;
+   --o: .7;
+   width: 5px;
+   height: 5px;
+   animation-duration: 12s;
+   animation-delay: -7.5s
+ }
+
+ .nieve span:nth-child(15) {
+   left: 92%;
+   --o: .65;
+   width: 3px;
+   height: 3px;
+   animation-duration: 8.5s;
+   animation-delay: -5.5s
+ }
+
+ .nieve span:nth-child(16) {
+   left: 97%;
+   --o: .8;
+   animation-duration: 10s;
+   animation-delay: -1s
+ }
+
+ /* ===== SUELO DE NIEVE ===== */
+ .suelo {
+   position: absolute;
+   bottom: 0;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 380px;
+   height: 80px;
+   background: radial-gradient(ellipse at 50% 20%, #f6faff 0%, #e9f0fb 60%, #dfe8f6 100%);
+   border-radius: 50%;
+   z-index: 2;
+ }
+
+ .suelo::before,
+ .suelo::after {
+   content: "";
+   position: absolute;
+   bottom: -8px;
+   width: 170px;
+   height: 64px;
+   background: #f2f7ff;
+   border-radius: 50%;
+ }
+
+ .suelo::before {
+   left: -26px
+ }
+
+ .suelo::after {
+   right: -26px
+ }
+
+ /* ===== CASA ===== */
+ .casa {
+   position: absolute;
+   bottom: 70px;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 180px;
+   height: 190px;
+   z-index: 6;
+   /* la casa tapa a Papá Noel cuando entra en la chimenea */
+ }
+
+ .casa::before {
+   /* resplandor cálido alrededor de la casa */
+   content: "";
+   position: absolute;
+   inset: -50px -70px;
+   background: radial-gradient(closest-side, rgba(255, 170, 90, .14), transparent 70%);
+   z-index: -1;
+ }
+
+ .muros {
+   position: absolute;
+   left: 10px;
+   bottom: 0;
+   width: 160px;
+   height: 112px;
+   background: #7c4a2d;
+   background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, .10) 0 2px, transparent 2px 16px);
+   border-radius: 2px 2px 0 0;
+ }
+
+ .tejado {
+   position: absolute;
+   left: 0;
+   bottom: 104px;
+   width: 180px;
+   height: 84px;
+   background: #b8442e;
+   clip-path: polygon(50% 0, 100% 100%, 0 100%);
+ }
+
+ .tejado::before {
+   /* capa de nieve que asoma por los bordes */
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: #f4f8ff;
+   clip-path: polygon(50% 0, 100% 100%, 0 100%);
+   transform: translateY(-6px) scale(1.02);
+   z-index: -1;
+ }
+
+ .chimenea {
+   position: absolute;
+   right: 16px;
+   bottom: 104px;
+   width: 36px;
+   height: 76px;
+   background-color: #93321f;
+   background-image:
+     linear-gradient(rgba(0, 0, 0, .22) 1px, transparent 1px),
+     linear-gradient(90deg, rgba(0, 0, 0, .16) 1px, transparent 1px);
+   background-size: 100% 9px, 10px 9px;
+ }
+
+ .chimenea::before {
+   /* borde de la boca */
+   content: "";
+   position: absolute;
+   top: -6px;
+   left: -4px;
+   right: -4px;
+   height: 12px;
+   background: #7a2a1c;
+   border-radius: 4px;
+ }
+
+ .chimenea::after {
+   /* nieve sobre el borde */
+   content: "";
+   position: absolute;
+   top: -9px;
+   left: -5px;
+   right: -5px;
+   height: 7px;
+   background: #f4f8ff;
+   border-radius: 5px;
+ }
+
+ .boca {
+   /* el agujero oscuro por donde entra Papá Noel */
+   position: absolute;
+   top: 4px;
+   left: 5px;
+   right: 5px;
+   height: 11px;
+   background: #140b07;
+   border-radius: 6px / 55%;
+ }
+
+ .ventana {
+   position: absolute;
+   bottom: 42px;
+   width: 26px;
+   height: 30px;
+   border: 3px solid #6b4423;
+   border-radius: 3px;
+   background: linear-gradient(180deg, #ffe2a0, #ffbe62);
+ }
+
+ .ventana.izq {
+   left: 24px
+ }
+
+ .ventana.der {
+   right: 24px;
+ }
+
+ .ventana::after {
+   /* travesaños */
+   content: "";
+   position: absolute;
+   inset: 0;
+   background:
+     linear-gradient(to right, transparent calc(50% - 1px), #6b4423 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+     linear-gradient(to bottom, transparent calc(50% - 1px), #6b4423 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+ }
+
+ .puerta {
+   position: absolute;
+   left: 76px;
+   bottom: 0;
+   width: 28px;
+   height: 48px;
+   background: linear-gradient(180deg, #7a4423, #4e2a13);
+   border: 2px solid #3a1f0d;
+   border-radius: 14px 14px 0 0;
+ }
+
+ .puerta::before {
+   /* picaporte */
+   content: "";
+   position: absolute;
+   right: 4px;
+   top: 26px;
+   width: 4px;
+   height: 4px;
+   background: #f2c14e;
+   border-radius: 50%;
+ }
+
+ .corona {
+   /* corona navideña en la puerta */
+   position: absolute;
+   top: 8px;
+   left: 50%;
+   margin-left: -8px;
+   width: 16px;
+   height: 16px;
+   border: 3px solid #2e8b4a;
+   border-radius: 50%;
+ }
+
+ .corona::after {
+   /* lacito rojo */
+   content: "";
+   position: absolute;
+   top: 13px;
+   left: 50%;
+   margin-left: -3px;
+   width: 6px;
+   height: 4px;
+   background: #d62839;
+   border-radius: 2px;
+ }
+
+ /* ===== HUMO DE LA CHIMENEA ===== */
+ .humo {
+   position: absolute;
+   left: 146px;
+   bottom: 176px;
+   width: 0;
+   height: 0;
+ }
+
+ .humo span {
+   position: absolute;
+   left: -8px;
+   top: -6px;
+   width: 16px;
+   height: 16px;
+   border-radius: 50%;
+   background: rgba(226, 232, 244, .85);
+   filter: blur(2px);
+   opacity: 0;
+ }
+
+ .humo span:nth-child(2) {
+   --x: -14px;
+   width: 13px;
+   height: 13px;
+ }
+
+ .humo span:nth-child(3) {
+   --x: 14px;
+   width: 12px;
+   height: 12px;
+ }
+
+ /* ===== PAPÁ NOEL ===== */
+ .santa {
+   position: absolute;
+   top: 66px;
+   left: 208px;
+   width: 32px;
+   height: 84px;
+   z-index: 5;
+   /* por debajo de la casa: parece que entra de verdad */
+ }
+
+ .pompom {
+   position: absolute;
+   top: -3px;
+   left: -2px;
+   width: 10px;
+   height: 10px;
+   background: #fff;
+   border-radius: 50%;
+   z-index: 3
+ }
+
+ .gorro {
+   position: absolute;
+   top: 2px;
+   left: 2px;
+   width: 28px;
+   height: 18px;
+   background: #e63946;
+   clip-path: polygon(50% 0, 100% 100%, 0 100%);
+   transform: rotate(-12deg);
+ }
+
+ .banda {
+   position: absolute;
+   top: 19px;
+   left: 0;
+   width: 32px;
+   height: 7px;
+   background: #fff;
+   border-radius: 4px;
+   z-index: 2
+ }
+
+ .cara {
+   position: absolute;
+   top: 24px;
+   left: 5px;
+   width: 22px;
+   height: 19px;
+   background: #f7c9a3;
+   border-radius: 10px 10px 9px 9px;
+   z-index: 1;
+ }
+
+ .cara::before {
+   /* ojos */
+   content: "";
+   position: absolute;
+   left: 5px;
+   top: 7px;
+   width: 3px;
+   height: 3px;
+   background: #3a2a20;
+   border-radius: 50%;
+   box-shadow: 7px 0 0 #3a2a20;
+ }
+
+ .cara::after {
+   /* nariz */
+   content: "";
+   position: absolute;
+   left: 8px;
+   top: 10px;
+   width: 5px;
+   height: 5px;
+   background: #eda87c;
+   border-radius: 50%;
+ }
+
+ .barba {
+   position: absolute;
+   top: 36px;
+   left: 2px;
+   width: 28px;
+   height: 28px;
+   background: #fbfaf7;
+   border-radius: 5px 5px 15px 15px;
+   z-index: 3;
+ }
+
+ .brazo {
+   position: absolute;
+   top: 50px;
+   width: 5px;
+   height: 16px;
+   background: #e63946;
+   border-radius: 3px;
+   transform-origin: bottom center;
+   z-index: 2;
+ }
+
+ .brazo::after {
+   /* manopla */
+   content: "";
+   position: absolute;
+   top: -3px;
+   left: -2px;
+   width: 8px;
+   height: 8px;
+   background: #fff;
+   border-radius: 50%;
+ }
+
+ .brazo.izq {
+   left: 0;
+   transform: rotate(155deg);
+ }
+
+ .brazo.der {
+   right: 0;
+   transform: rotate(-155deg)
+ }
+
+ .abrigo {
+   position: absolute;
+   top: 52px;
+   left: 1px;
+   width: 30px;
+   height: 21px;
+   background: #e63946;
+   border-radius: 8px 8px 4px 4px;
+   z-index: 1;
+ }
+
+ .cinturon {
+   position: absolute;
+   top: 66px;
+   left: 1px;
+   width: 30px;
+   height: 6px;
+   background: #262626;
+   z-index: 2
+ }
+
+ .cinturon::after {
+   /* hebilla */
+   content: "";
+   position: absolute;
+   left: 11px;
+   top: -1px;
+   width: 7px;
+   height: 7px;
+   background: #262626;
+   border: 2px solid #f2c14e;
+   border-radius: 2px;
+ }
+
+ .botas {
+   position: absolute;
+   top: 72px;
+   left: 1px;
+   width: 30px;
+   height: 11px;
+   z-index: 2
+ }
+
+ .botas::before,
+ .botas::after {
+   content: "";
+   position: absolute;
+   top: 0;
+   width: 12px;
+   height: 11px;
+   background: linear-gradient(#fff 0 3px, #23231f 3px);
+   /* bota con puño blanco */
+   border-radius: 3px 4px 2px 2px;
+ }
+
+ .botas::before {
+   left: 2px
+ }
+
+ .botas::after {
+   right: 2px
+ }
+
+ /* ===== TEXTO ===== */
+ .pie {
+   text-align: center;
+   margin-top: 6px
+ }
+
+ .cargando {
+   color: #eef2f8;
+   font-size: 15px;
+   font-weight: 600;
+   letter-spacing: 5px;
+   text-transform: uppercase;
+ }
+
+ .puntos i {
+   display: inline-block;
+   width: 5px;
+   height: 5px;
+   margin-left: 5px;
+   background: #eef2f8;
+   border-radius: 50%;
+ }
+
+ .puntos i:nth-child(2) {
+   animation-delay: .15s
+ }
+
+ .puntos i:nth-child(3) {
+   animation-delay: .3s
+ }
+
+ .sub {
+   color: #7f8ea6;
+   font-size: 12px;
+   margin-top: 8px;
+   letter-spacing: 1px
+ }
+
+ 
+
+ /* Móviles / pantallas bajas */
+ @media screen and (max-width:420px),
+ (max-height:560px) {
+   .escena {
+     transform: scale(.82);
+     margin: -36px 0 -20px
+   }
+ }
+
+ /* Accesibilidad: quien prefiera menos movimiento ve la escena estática */
+ @media (prefers-reduced-motion: reduce) {
+
+   .loader *,
+   .loader *::before,
+   .loader *::after {
+     animation: none !important
+   }
+ }
