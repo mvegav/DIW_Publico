@@ -1,5 +1,5 @@
  @import "animation.css";
- 
+
  :root {
    --duracion: 4.6s;
    /* velocidad del ciclo de Papá Noel y del humo */
@@ -34,6 +34,7 @@
    height: 400px;
    overflow: hidden;
    opacity: 0;
+   animation: aparecer .7s 1s ease-out forwards;
  }
 
  /* ===== CIELO ===== */
@@ -43,16 +44,19 @@
    height: 3px;
    background: #fff;
    border-radius: 50%;
+   animation: brillar 2.4s infinite alternate ease-in-out;
  }
 
  .estrellas span:nth-child(1) {
    left: 12%;
    top: 16%;
+   animation-delay: -.3s;
  }
 
  .estrellas span:nth-child(2) {
    left: 26%;
    top: 9%;
+   animation-delay: 3.1s;
  }
 
  .estrellas span:nth-child(3) {
@@ -60,11 +64,14 @@
    top: 6%;
    width: 2px;
    height: 2px;
+   animation-delay: -1.2s;
  }
 
  .estrellas span:nth-child(4) {
    left: 60%;
    top: 12%;
+   animation-duration: 2.8s;
+   animation-delay: -.7s;
  }
 
  .estrellas span:nth-child(5) {
@@ -75,11 +82,14 @@
  .estrellas span:nth-child(6) {
    left: 8%;
    top: 40%;
+   animation-duration: 3.3s;
+   animation-delay: -1.5s;
  }
 
  .estrellas span:nth-child(7) {
    left: 20%;
    top: 30%;
+   animation-delay: -1.8s;
  }
 
  .estrellas span:nth-child(8) {
@@ -87,6 +97,7 @@
    top: 22%;
    width: 2px;
    height: 2px;
+   animation-duration: 3.4s;
  }
 
  .luna {
@@ -98,6 +109,7 @@
    border-radius: 50%;
    background: radial-gradient(circle at 35% 35%, #fffbe8, #f2ead0 60%, #e8dfc0);
    box-shadow: 0 0 44px 12px rgba(244, 238, 214, .22);
+   animation: flotar 6s infinite alternate ease-in-out;
  }
 
  /* ===== NIEVE ===== */
@@ -117,11 +129,14 @@
    background: #fff;
    border-radius: 50%;
    opacity: 0;
+   animation: caer linear infinite;
  }
 
  .nieve span:nth-child(1) {
    left: 3%;
    --o: .9;
+   animation-duration: 9s;
+   animation-delay: -1s;
  }
 
  .nieve span:nth-child(2) {
@@ -129,6 +144,8 @@
    --o: .7;
    width: 5px;
    height: 5px;
+   animation-duration: 12s;
+   animation-delay: -6s;
  }
 
  .nieve span:nth-child(3) {
@@ -136,6 +153,8 @@
    --o: .6;
    width: 3px;
    height: 3px;
+   animation-duration: 8s;
+   animation-delay: -3s;
  }
 
  .nieve span:nth-child(4) {
@@ -143,12 +162,15 @@
    --o: .8;
    width: 5px;
    height: 5px;
+   animation-duration: 11s;
+   animation-delay: -7s;
  }
 
  .nieve span:nth-child(5) {
    left: 28%;
    --o: .9;
-
+   animation-duration: 7.5s;
+   animation-delay: -2s;
  }
 
  .nieve span:nth-child(6) {
@@ -382,7 +404,9 @@
    height: 30px;
    border: 3px solid #6b4423;
    border-radius: 3px;
-   background: linear-gradient(180deg, #ffe2a0, #ffbe62);
+   /* background: linear-gradient(180deg, #ffe2a0, #ffbe62); */
+   background-color: black;
+   animation: luz 5s infinite alternate ease-in-out;
  }
 
  .ventana.izq {
@@ -391,6 +415,7 @@
 
  .ventana.der {
    right: 24px;
+   animation-delay: 1.6s;
  }
 
  .ventana::after {
@@ -470,18 +495,21 @@
    background: rgba(226, 232, 244, .85);
    filter: blur(2px);
    opacity: 0;
+   animation: humo var(--duracion) infinite ease-out;
  }
 
  .humo span:nth-child(2) {
    --x: -14px;
    width: 13px;
    height: 13px;
+   animation-delay: calc(var(--duracion) * .06);
  }
 
  .humo span:nth-child(3) {
    --x: 14px;
    width: 12px;
    height: 12px;
+   animation-delay: calc(var(--duracion) * .12);
  }
 
  /* ===== PAPÁ NOEL ===== */
@@ -493,6 +521,7 @@
    height: 84px;
    z-index: 5;
    /* por debajo de la casa: parece que entra de verdad */
+   animation: bajar var(--duracion) infinite ease-in-out;
  }
 
  .pompom {
@@ -583,7 +612,7 @@
    background: #e63946;
    border-radius: 3px;
    transform-origin: bottom center;
-   z-index: 2;
+   z-index: 3;
  }
 
  .brazo::after {
@@ -601,7 +630,9 @@
  .brazo.izq {
    left: 0;
    transform: rotate(155deg);
+   animation: agitar .6s infinite alternate ease-in-out;
  }
+ 
 
  .brazo.der {
    right: 0;
@@ -709,7 +740,7 @@
    letter-spacing: 1px
  }
 
- 
+
 
  /* Móviles / pantallas bajas */
  @media screen and (max-width:420px),
